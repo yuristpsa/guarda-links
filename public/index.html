@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guarda Links</title>
+  <meta name="theme-color" content="#111318">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Guarda Links">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Guarda Links</h1>
+    <button id="logout" class="logout" title="Sair desta conta">Sair</button>
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off">
+  </header>
+  <nav id="cats" class="chips" aria-label="Categorias"></nav>
+  <nav id="tabs" class="tabs" aria-label="Status">
+    <button data-status="novo" class="on">Pendentes</button>
+    <button data-status="visto">Vistos</button>
+    <button data-status="arquivado">Arquivados</button>
+  </nav>
+  <main id="list" aria-live="polite"></main>
+
+  <dialog id="login">
+    <form method="dialog">
+      <h2>Entrar</h2>
+      <p>Digite a senha do app (APP_TOKEN).</p>
+      <input id="token" type="password" required autocomplete="current-password">
+      <button>Entrar</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

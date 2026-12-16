@@ -1,0 +1,19 @@
+{
+  "name": "guarda-links",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:local": "wrangler dev --env local",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply guarda-links --local",
+    "db:remote": "wrangler d1 migrations apply guarda-links --remote",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261118.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+name = "guarda-links"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# PWA (lista de links) servida pelo próprio Worker
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/webhook"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "guarda-links"
+database_id = "d10a8a34-1416-4ab7-8bed-0effe542fe44"
+migrations_dir = "migrations"
+
+[ai]
+binding = "AI"
+
+# Enriquecimento (onde assistir, preço de jogo) a cada hora
+[triggers]
+crons = ["17 * * * *"]
+
+[vars]
+GRAPH_VERSION = "v21.0"
+REPLIES = "off"         # número de teste (+1) não consegue responder no Brasil; "on" com número brasileiro próprio
+
+# Segredos (npx wrangler secret put NOME):
+#   WA_TOKEN         token de acesso da Meta Cloud API
+#   WA_PHONE_ID      Phone number ID do número-bot
+#   WA_VERIFY_TOKEN  texto qualquer, usado na verificação do webhook
+#   WA_APP_SECRET    App secret do app Meta (valida assinatura do webhook)
+#   TMDB_TOKEN       (opcional) token v4 de leitura da TMDB
+
+# Testes locais sem conta Cloudflare: sem Workers AI (usa classificação heurística)
+[env.local]
+vars = { GRAPH_VERSION = "v21.0", REPLIES = "off" }
+[[env.local.d1_databases]]
+binding = "DB"
+database_name = "guarda-links"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
